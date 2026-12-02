@@ -1,6 +1,6 @@
 # Plan SEO de ICI en Texas: 90 días (dic 2026 – feb 2027)
 
-Para que Claudio lo apruebe. Detalle técnico en `SEO_AUDITORIA_2026-12-02.md`.
+**Aprobado por Claudio el 2026-12-02.** Detalle técnico en `SEO_AUDITORIA_2026-12-02.md`.
 No pongo volúmenes de búsqueda ni metas de tráfico: no hay datos todavía. Los primeros 30 días son para medir; las metas se fijan con esos datos.
 
 ## Idea central
@@ -55,4 +55,4 @@ ICI vende dos cosas distintas y Google necesita una página fuerte para cada una
 3. ¿Hay un lugar en Pharr/McAllen donde se atiende gente (para Google Business Profile)? ¿Ya hay sede para la edición de junio 2027?
 4. «Sí» para publicar los arreglos técnicos.
 
-**Aprobación de Claudio:** ☐ Aprobado tal cual ☐ Con cambios: ______
+**Aprobación de Claudio:** ☑ **Aprobado tal cual (2026-12-02).**
