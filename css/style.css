@@ -1971,3 +1971,6 @@ button.mobile-menu-btn { background: none; border: 0; padding: 0.25rem; line-hei
 button.mobile-menu-btn:focus-visible, .nav-links a:focus-visible, .btn-login:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
 .quiz-legal { font-size: 0.78rem; color: #555; margin-top: 0.75rem; line-height: 1.5; }
 .quiz-legal a { color: var(--color-primary); text-decoration: underline; }
+
+/* Texto solo para lectores de pantalla y buscadores (SEO 2026-12-02) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

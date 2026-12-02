@@ -201,6 +201,6 @@ body = f"""
 
 """
 
-out = head + '</head>\n' + tpl[head_end + len('</head>\n'):header_end] + '\n' + body + tpl[footer_start - 4:]
+out = head + '</head>\n' + tpl[head_end + len('</head>\n'):header_end] + '\n<main id="main">\n' + body + '</main>\n' + tpl[footer_start - 4:]
 (repo / 'online-course.html').write_text(out, encoding='utf-8', newline='\n')
 print('ok', len(out))

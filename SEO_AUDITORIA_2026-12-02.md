@@ -1,0 +1,151 @@
+# Auditoría SEO de certifyyourfuture.org (2026-12-02)
+
+Hecha por el agente SEO de ICI. Documento interno (no se publica: el deploy excluye los `.md`).
+Base: el sitio en vivo (igual a `main`, commit `6bec778`), PageSpeed Insights móvil de la portada (2-dic, 14:22) y revisión del código.
+Continúa la auditoría general del 25-nov (`AUDITORIA_2026-11-25.md`); aquí solo va lo de buscadores, medición y velocidad.
+
+**Estado de los arreglos:** aplicados **en local, sin commit y sin publicar**. Publicar requiere el «sí» de Claudio (GitHub Action con aprobación en `production`, ver `DEPLOY.md`).
+
+---
+
+## 1. Resumen
+
+| Tema | Estado | Nota |
+|---|---|---|
+| Indexable, https, sin www, 404 propia | ✔ En vivo | 301 de http y www → https://certifyyourfuture.org; 404 con noindex. |
+| robots.txt y sitemap.xml | ✔ | 9 URLs. Ahora con `<lastmod>` (local). |
+| Titles, descriptions, canonical, og: | ✔ Únicos en las 9 páginas | Ver 4.2 para mejorar las palabras clave. |
+| H1 | ✔ Uno por página | El de la portada («STEP INTO COACHING») no dice qué se vende. Ver 4.1. |
+| Datos estructurados | 🟠 → ✔ local | Había `Course` solo en online-course. Agregué `Organization` + `WebSite` en la portada. |
+| Velocidad (móvil) | 🟠 Rendimiento 80 | **LCP 4,7 s** (meta < 2,5 s). FCP 1,7 s, TBT 0 ms, CLS 0, Speed Index 4,0 s. |
+| Lighthouse SEO / Accesibilidad / Prácticas | 92 / 98 / 100 | SEO: 6 enlaces «Learn More» sin texto descriptivo. Accesibilidad: falta `<main>`. Los dos, arreglados en local. |
+| Analítica | 🔴 No hay | Base de GA4 lista en local, apagada hasta tener el ID (sección 3). |
+| Search Console | 🔴 Sin propiedad de ICI | Sección 2. |
+| Datos de usuarios reales (CrUX) | Sin datos | Normal con poco tráfico. Las cifras de arriba son de laboratorio. |
+| Textos que chocan con la regla de vocabulario | Se quedan hasta la etapa 4 (decisión de Claudio, 25-nov) | Sección 5, solo como lista para esa etapa. |
+
+---
+
+## 2. Google Search Console (lo hace Claudio; yo guío)
+
+**Propiedad de dominio `certifyyourfuture.org`.** Cubre http/https, www y **learn.certifyyourfuture.org** en una sola propiedad. No hace falta una propiedad aparte para el portal.
+
+1. **Cuenta:** una cuenta de Google de ICI, no la de GES. Recomiendo `ici@certifyyourfuture.org`, en un **perfil de Chrome aparte** (hoy el Chrome de Claudio tiene abierta la cuenta de GES con gesacademico.edu.mx y valentina-ai.mx; no se tocan). → **Decidido por Claudio (2026-12-02): `ici@certifyyourfuture.org` para GSC y GA4.**
+2. En https://search.google.com/search-console → «Añadir propiedad» → **Dominio** → `certifyyourfuture.org`. Google da un TXT `google-site-verification=…`.
+3. **DNS en SiteGround** (Site Tools → Domain → DNS Zone Editor → TXT): nombre `@` (o vacío), valor el TXT nuevo, TTL por defecto. **No borrar** el `google-site-verification=j2u9o3Ff…` que ya existe (es de Workspace).
+   - Si antes se pasa el DNS a Cloudflare: el TXT nuevo debe ir en la lista de `infra/dns-certifyyourfuture-antes-cloudflare.md`.
+4. «Verificar» (puede tardar de minutos a horas).
+5. **Sitemaps** → enviar `https://certifyyourfuture.org/sitemap.xml`. Opcional: `https://learn.certifyyourfuture.org/sitemap.xml` (solo trae /legal; está bien así).
+6. **Inspección de URL** → pedir indexación de `/` y `/online-course.html`.
+7. Agregarme como fuente de datos: no hace falta; Claudio me pasa capturas o exporta el informe de Rendimiento cada 2 semanas.
+
+**Portal (learn.):** su `robots.txt` bloquea todo salvo /legal, y las páginas de curso llevan noindex a propósito. Está bien mientras la página indexable del curso sea `online-course.html`. En GSC aparecerán como «Bloqueada por robots.txt»: es esperado, no es un error.
+
+---
+
+## 3. GA4
+
+### 3.1 Lo que hace Claudio (con la misma cuenta de ICI)
+1. https://analytics.google.com → Administrar → **Crear cuenta** «ICI» (cuenta nueva, no dentro de la de GES).
+2. Propiedad «certifyyourfuture.org» · zona horaria **(GMT-06:00) Central Time – Chicago** · moneda **USD** · sector Educación · empresa pequeña.
+3. Flujo **Web**: `https://certifyyourfuture.org`, nombre «Sitio de ventas», medición mejorada activada.
+4. Pasarme el **ID de medición** (`G-…`). No es secreto: aparece en el código de cualquier sitio.
+5. Administrar → Recopilación de datos → **conservación 14 meses**.
+6. Administrar → Vinculaciones → **Search Console** (cuando esté verificada).
+
+### 3.2 Lo que ya dejé listo (local)
+- `js/analytics.js`, cargado con `defer` en las 9 páginas y en la 404. **Con `GA_ID` vacío no carga nada ni pone cookies.** Solo se activa en `certifyyourfuture.org`, no en localhost.
+- Eventos (para marcar como **eventos clave** en GA4):
+
+| Evento | Cuándo |
+|---|---|
+| `free_lesson_click` | Clic a una lección gratis (`&lesson=`) |
+| `enroll_click` | Clic a inscribirse (`?enroll=`) |
+| `course_click` | Clic a la página del curso en el portal |
+| `whatsapp_click` | Clic a wa.me |
+| `email_click` | Clic a mailto: |
+| `quiz_submit` | Se envió el quiz «Ask an Advisor». Solo manda el resultado (`quiz_result`), **nunca** nombre, correo ni teléfono. |
+
+- Con el ID: pongo `GA_ID`, subo `?v=` y Claudio aprueba la publicación. Luego verifico en GA4 → Tiempo real.
+
+### 3.3 Propuesta para el Director ICI (portal, no toqué código)
+- Poner el **mismo** `G-…` en el portal (Next.js; el código de GES ya lee una variable de GA4). Mismo dominio raíz → la sesión se sigue de certifyyourfuture.org a learn. sin configurar nada más.
+- Eventos en el portal: `sign_up` (paso 1), `begin_checkout` (paso 2), **`purchase`** con `value` 400 y `currency` USD tras el webhook de Stripe (mejor desde el servidor con Measurement Protocol; si no, en la página de éxito), `tutorial_complete` al terminar el curso.
+- No mandar datos personales a GA4 (ni correo ni nombre en parámetros ni en URLs).
+
+### 3.4 Privacidad
+- La Privacy Policy (en el portal, borrador para el abogado) debe mencionar Google Analytics y cookies de medición. **Pendiente del Director/abogado.**
+- Texas no exige banner de cookies; California (CCPA) pide aviso y opción de no participar. Propuesta: aviso en la Privacy Policy y, si se agregan Meta Pixel o Google Ads, banner con Consent Mode.
+
+---
+
+## 4. Contenido y palabras clave (página por página)
+
+### 4.1 Portada
+- **H1 «STEP INTO COACHING»**: no dice qué es ni dónde. Para Google y para la gente que llega, el H1 debe nombrar lo que se vende.
+  Propuesta (decide Claudio): mantener «Step into coaching» como frase grande y agregar un subtítulo H1 o reescribir:
+  «**Online Strength & Conditioning Course and In-Person Instructor Training in Texas**».
+- «Competency Assessments Certifications» en el hero: ver sección 5.
+
+### 4.2 Titles propuestos (≤ 60 caracteres, decide Claudio)
+
+| Página | Hoy | Propuesta |
+|---|---|---|
+| / | ICI – Online Strength & Conditioning Course and In-Person Training (66) | Online Strength & Conditioning Course \| ICI Texas (49) |
+| online-course | Train With a Plan: Online Strength & Conditioning Course \| ICI | Se queda (es la mejor página del sitio para SEO). |
+| barre | Barre Certification \| ICI | «Barre Instructor Training in Texas \| ICI» *cuando haya fecha y sede reales*. Claudio decidió dejar «Certification» en los titles presenciales; lo vuelvo a poner sobre la mesa solo por la regla de vocabulario. |
+| sculpt-and-burn / instructor-de-pilates / paquete | «… Certification \| ICI» | Igual que barre. |
+
+### 4.3 Páginas delgadas
+Barre, Sculpt & Burn, paquete y Competency tienen ~250–320 palabras **contando menú y pie**: contenido propio de unas 60–100. Google las trata como poco útiles. Hace falta texto real: qué se aprende, duración, requisitos, quién enseña, dónde y cuándo, preguntas frecuentes. Sin inventar: lo escribe el Director con datos de Claudio.
+
+### 4.4 URLs en español
+`instructor-de-pilates.html` y `paquete-entrenador-elite.html`. Cambiarlas a `mat-pilates-instructor-training.html` y `movement-coach-package.html` con 301 en `.htaccess`. Prioridad baja: hacerlo junto con la reescritura de esas páginas, no antes.
+
+### 4.5 Otros
+- 4 imágenes vienen de images.unsplash.com (3 en la portada, 1 en Pilates). Copiarlas a `assets/` en webp.
+- Imágenes sin `width`/`height` (2–5 por página). CLS hoy es 0, así que es menor.
+
+---
+
+## 5. Textos que chocan con la regla de vocabulario (decisión ya tomada: se quedan hasta la etapa 4)
+
+Claudio decidió el 25-nov que estas frases, las insignias y las páginas presenciales se quedan tal cual hasta la etapa 4. No las toqué ni reabro la decisión. Las dejo listadas solo para cuando llegue la etapa 4, porque en EE. UU. son riesgo de publicidad engañosa (FTC / Texas DTPA) y no ayudan al SEO.
+
+| Dónde | Texto | Propuesta |
+|---|---|---|
+| Portada, quiz (Sculpt & Burn) | «International certification.» | Quitar. |
+| Portada, quiz (Barre) | «Perfect addition to your fitness career.» | «Adds barre technique to the classes you already teach.» |
+| Portada, quiz (paquete) | «Save compared to enrolling separately.» | Quitar hasta que haya precios. |
+| Portada | «More than a certification, ICI is a pathway to professional success…» | Describir lo que se enseña, sin prometer éxito. |
+| Megamenú (todas) y tarjeta | «Best Value» | Quitar hasta que haya precios. |
+| Sculpt & Burn | «Career guidance after graduation» | Quitar o describir qué incluye de verdad. |
+| In-person | «Become certified through our hands-on…» | «Learn through our hands-on, in-person programs.» |
+
+---
+
+## 6. Arreglos aplicados en local (2026-12-02)
+
+Script idempotente `tools/seo_2026-12-02.py` (se puede volver a correr) más tres cambios a mano:
+
+1. `<main id="main">` en las 9 páginas y la 404. `tools/gen_online_course.py` ahora también lo pone al regenerar online-course.
+2. Google Fonts y Font Awesome **sin bloquear el renderizado** (`media="print"` + `onload`, con `<noscript>`). PageSpeed estimaba 900 ms de ahorro.
+3. Portada: **precarga** de `assets/portada_1.webp` solo en escritorio (en celular esa imagen está oculta).
+4. Portada: JSON-LD `Organization` + `WebSite` (nombre, logo, correo, lema, área: Texas). Sin domicilio ni teléfono hasta que Claudio los confirme.
+5. Los 6 «Learn More» del quiz: texto oculto `about Barre`, etc. (para lectores de pantalla y para Google). Se ven igual.
+6. `sitemap.xml` con `<lastmod>`.
+7. `js/analytics.js` (apagado) + evento `quiz_submit` en `js/quiz.js`.
+8. `?v=20261202` en `style.css` y `quiz.js`.
+
+**Verificado** en un servidor local (escritorio y 375 px): JSON-LD válido, `<main>` presente, Font Awesome y fuentes cargan, sin desborde horizontal, sin errores en consola, GA4 no se carga sin ID.
+**No verificado:** el efecto real en LCP. Se mide con PageSpeed después de publicar.
+
+---
+
+## 7. Lo que necesito de Claudio
+1. **Cuenta de Google** para GSC y GA4 (propongo `ici@certifyyourfuture.org`).
+2. Su «sí» para el **TXT en el DNS** (lo pone él en SiteGround o me dice que lo guíe paso a paso).
+3. El **ID de GA4** (`G-…`) cuando cree la propiedad.
+4. Su «sí» para **publicar** los arreglos de la sección 6.
+5. ¿Hay **sede física** en Texas donde se atiende gente? (Sé que hay una edición presencial en McAllen en junio de 2027 y que International Certification Institute está en Pharr, TX.) Decide si conviene Google Business Profile.
+6. Decisiones de texto de las secciones 4.1 y 4.2 (con el Director).

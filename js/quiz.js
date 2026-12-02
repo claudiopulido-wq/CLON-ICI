@@ -172,6 +172,8 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // Send welcome email using the backend PHP script
             sendWelcomeEmail(resultId, targetCard, name);
+            // GA4 (js/analytics.js): solo el resultado, nunca datos personales
+            if (window.iciTrack) window.iciTrack('quiz_submit', { quiz_result: resultId });
         }
     }
     
