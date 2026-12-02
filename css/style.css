@@ -1995,3 +1995,4 @@ button.mobile-menu-btn:focus-visible, .nav-links a:focus-visible, .btn-login:foc
   .oc-bar-on .wa-float { bottom: calc(80px + env(safe-area-inset-bottom)); }
   .benefit-list { grid-template-columns: 1fr; gap: .9rem; }
 }
+.footer-address { display: inline; font-style: normal; }
