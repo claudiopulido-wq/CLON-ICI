@@ -19,14 +19,16 @@ Continúa la auditoría general del 25-nov (`AUDITORIA_2026-11-25.md`); aquí so
 | Datos estructurados | 🟠 → ✔ local | Había `Course` solo en online-course. Agregué `Organization` + `WebSite` en la portada. |
 | Velocidad (móvil) | 🟠 Rendimiento 80 | **LCP 4,7 s** (meta < 2,5 s). FCP 1,7 s, TBT 0 ms, CLS 0, Speed Index 4,0 s. |
 | Lighthouse SEO / Accesibilidad / Prácticas | 92 / 98 / 100 | SEO: 6 enlaces «Learn More» sin texto descriptivo. Accesibilidad: falta `<main>`. Los dos, arreglados en local. |
-| Analítica | 🔴 No hay | Base de GA4 lista en local, apagada hasta tener el ID (sección 3). |
-| Search Console | 🔴 Sin propiedad de ICI | Sección 2. |
+| Analítica | 🟠 GA4 creado (G-5XEVNS58SX) | Etiqueta en commit local; recibe datos al publicar (sección 3). |
+| Search Console | ✔ Verificado 2-dic (cuenta ici@) | Sitemap enviado, 9 páginas. Sección 2. |
 | Datos de usuarios reales (CrUX) | Sin datos | Normal con poco tráfico. Las cifras de arriba son de laboratorio. |
 | Textos que chocan con la regla de vocabulario | Se quedan hasta la etapa 4 (decisión de Claudio, 25-nov) | Sección 5, solo como lista para esa etapa. |
 
 ---
 
 ## 2. Google Search Console (lo hace Claudio; yo guío)
+
+> **HECHO 2026-12-02.** Propiedad de dominio `sc-domain:certifyyourfuture.org` en la cuenta **ici@certifyyourfuture.org**, verificada por TXT (`google-site-verification=XstK3zx7…`, creado en SiteGround con el «sí» de Claudio; anotado en `infra/dns-…`). Sitemap enviado: «correcto», 9 páginas descubiertas. Claudio inició sesión en las cuentas; yo capturé el TXT, verifiqué y envié el sitemap. Los informes de Rendimiento e Indexación tardan 1–3 días en llenarse.
 
 **Propiedad de dominio `certifyyourfuture.org`.** Cubre http/https, www y **learn.certifyyourfuture.org** en una sola propiedad. No hace falta una propiedad aparte para el portal.
 
@@ -44,6 +46,8 @@ Continúa la auditoría general del 25-nov (`AUDITORIA_2026-11-25.md`); aquí so
 ---
 
 ## 3. GA4
+
+> **HECHO 2026-12-02** (con el «sí» de Claudio en cada paso): cuenta GA4 «ICI» en ici@certifyyourfuture.org (términos aceptados, país EE. UU.; sin compartir datos con «Productos y servicios de Google» ni «Recomendaciones»), propiedad `certifyyourfuture.org` (America/Chicago, USD; sector Empleo y educación; pequeña), flujo web «Sitio de ventas» (ID de flujo 16466124490, medición mejorada activa). **ID de medición `G-5XEVNS58SX`**, ya puesto en `js/analytics.js` (commit local). Empieza a recibir datos cuando se publique el sitio.
 
 ### 3.1 Lo que hace Claudio (con la misma cuenta de ICI)
 1. https://analytics.google.com → Administrar → **Crear cuenta** «ICI» (cuenta nueva, no dentro de la de GES).

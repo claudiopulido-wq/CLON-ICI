@@ -12,7 +12,7 @@
  *   quiz_submit        el quiz «Ask an Advisor» se envió (lo dispara js/quiz.js con window.iciTrack)
  */
 (function () {
-  var GA_ID = ''; // ← poner aquí el ID de medición de GA4 de ICI (G-…)
+  var GA_ID = 'G-5XEVNS58SX'; // GA4 de ICI: cuenta «ICI» (ici@certifyyourfuture.org), flujo «Sitio de ventas»
 
   window.iciTrack = function () {};
   if (!GA_ID || location.hostname !== 'certifyyourfuture.org') return;
