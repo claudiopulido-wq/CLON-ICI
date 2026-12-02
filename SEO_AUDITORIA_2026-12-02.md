@@ -47,7 +47,7 @@ Continúa la auditoría general del 25-nov (`AUDITORIA_2026-11-25.md`); aquí so
 
 ## 3. GA4
 
-> **HECHO 2026-12-02** (con el «sí» de Claudio en cada paso): cuenta GA4 «ICI» en ici@certifyyourfuture.org (términos aceptados, país EE. UU.; sin compartir datos con «Productos y servicios de Google» ni «Recomendaciones»), propiedad `certifyyourfuture.org` (America/Chicago, USD; sector Empleo y educación; pequeña), flujo web «Sitio de ventas» (ID de flujo 16466124490, medición mejorada activa). **ID de medición `G-5XEVNS58SX`**, ya puesto en `js/analytics.js` (commit local). Empieza a recibir datos cuando se publique el sitio.
+> **HECHO 2026-12-02** (con el «sí» de Claudio en cada paso): cuenta GA4 «ICI» en ici@certifyyourfuture.org (términos aceptados, país EE. UU.; sin compartir datos con «Productos y servicios de Google» ni «Recomendaciones»), propiedad `certifyyourfuture.org` (America/Chicago, USD; sector Empleo y educación; pequeña), flujo web «Sitio de ventas» (ID de flujo 16466124490, medición mejorada activa). **ID de medición `G-5XEVNS58SX`**, ya puesto en `js/analytics.js` (commit local). Empieza a recibir datos cuando se publique el sitio. Conservación de datos de eventos y usuarios: **14 meses** (guardado). **Vinculado con Search Console** (sc-domain:certifyyourfuture.org ↔ flujo «Sitio de ventas»). Falta marcar los eventos clave cuando lleguen los primeros datos (la versión actual de GA4 no deja marcarlos antes).
 
 ### 3.1 Lo que hace Claudio (con la misma cuenta de ICI)
 1. https://analytics.google.com → Administrar → **Crear cuenta** «ICI» (cuenta nueva, no dentro de la de GES).
