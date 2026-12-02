@@ -1974,3 +1974,24 @@ button.mobile-menu-btn:focus-visible, .nav-links a:focus-visible, .btn-login:foc
 
 /* Texto solo para lectores de pantalla y buscadores (SEO 2026-12-02) */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Mejoras 2026-12-02: WhatsApp flotante, franja de beneficios y barra fija del curso */
+.wa-float { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 900; display: inline-flex; align-items: center; gap: .55rem; background: #0b6e3b; color: #fff; font-family: var(--font-primary); font-weight: 700; font-size: .9rem; padding: .7rem 1.1rem; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.25); transition: opacity .2s, transform .2s, visibility .2s, bottom .25s; }
+.wa-float i { font-size: 1.5rem; }
+.wa-float:hover { color: #fff; background: #085a30; transform: translateY(-2px); }
+.wa-float:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 3px; }
+.wa-float.is-hidden { opacity: 0; visibility: hidden; transform: translateY(12px); }
+.benefit-strip { background: var(--color-primary); color: var(--color-white); padding: 1.25rem 0; }
+.benefit-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 2rem; margin: 0 auto; }
+.benefit-strip .benefit-list li { color: var(--color-white); display: flex; align-items: center; gap: .8rem; line-height: 1.35; font-size: .9rem; }
+.benefit-list i { font-size: 1.6rem; color: var(--color-secondary); flex-shrink: 0; }
+.benefit-list strong { display: block; font-family: var(--font-primary); font-size: 1rem; text-transform: uppercase; }
+.benefit-list a { color: var(--color-white); text-decoration: underline; text-decoration-color: var(--color-secondary); text-underline-offset: 3px; }
+.benefit-list a:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 3px; }
+@media (max-width: 768px) {
+  .wa-float { right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom)); width: 56px; height: 56px; padding: 0; justify-content: center; }
+  .wa-float i { font-size: 1.9rem; }
+  .wa-float-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .oc-bar-on .wa-float { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .benefit-list { grid-template-columns: 1fr; gap: .9rem; }
+}

@@ -1,5 +1,5 @@
 """Genera online-course.html a partir del JSON público del curso y de la plantilla de our-story.html."""
-import json, sys, html
+import json, sys, html, re
 from pathlib import Path
 
 repo = Path(sys.argv[1]); data = Path(sys.argv[2])
@@ -28,6 +28,9 @@ head = head.replace(
     '<meta name="description" content="Who we are: ICI is an online fitness training company in Texas. Learn about our mission and the technology behind our courses.">',
     f'<meta name="description" content="{e(desc)}">')
 head = head.replace('https://certifyyourfuture.org/our-story.html', URL)
+# Las etiquetas og/twitter de la plantilla se quitan: abajo van las del curso.
+head = '\n'.join(l for l in head.split('\n')
+                 if not re.search(r'<meta (property="og:|name="twitter:)', l))
 assert e(title) in head and e(desc) in head and URL in head
 
 ld = {
@@ -103,6 +106,17 @@ body = f"""
         </div>
     </section>
 
+    <section class="oc-section oc-how">
+        <div class="container" style="max-width: 1000px;">
+            <h2 class="story-h2">How it works</h2>
+            <ol class="oc-steps">
+                <li><span class="oc-step-n" aria-hidden="true">1</span><h3>Watch the first lesson free</h3><p>No account needed. See if the course is right for you.</p></li>
+                <li><span class="oc-step-n" aria-hidden="true">2</span><h3>Enroll and learn at your pace</h3><p>Sign in with Google and watch the {c['total_lecciones']} video lessons on your phone, tablet or computer.</p></li>
+                <li><span class="oc-step-n" aria-hidden="true">3</span><h3>Pass the final assessment</h3><p>Score 80% or more (you can retake it as many times as you need) and get your Certificate of Completion.</p></li>
+            </ol>
+        </div>
+    </section>
+
     <section class="oc-section">
         <div class="container oc-two">
             <div>
@@ -156,6 +170,12 @@ body = f"""
         </div>
     </section>
 
+    <!-- Barra fija en celular: aparece al pasar los botones del inicio (js/main.js) -->
+    <div class="oc-bar" aria-label="Course actions">
+        <a href="{free_href}" class="btn-hero-online">Watch a free lesson</a>
+        <a href="{ENROLL}" class="btn-hero-secondary">Enroll now</a>
+    </div>
+
     <style>
         .story-h2 {{ font-family: var(--font-primary); color: var(--color-primary); font-size: 1.5rem; text-transform: uppercase; margin: 0 0 1rem; }}
         .oc-hero {{ padding: 8.5rem 0 4rem; background: var(--color-white); border-bottom: 1px solid #ddd; }}
@@ -182,20 +202,33 @@ body = f"""
         .oc-module, .oc-faq {{ background: var(--color-white); border: 1px solid #e1e6ec; border-radius: 8px; margin-bottom: .75rem; }}
         .oc-module summary, .oc-faq summary {{ cursor: pointer; padding: 1rem 1.25rem; font-weight: 700; color: var(--color-dark); list-style-position: inside; }}
         .oc-module summary span {{ color: var(--color-primary); font-family: var(--font-primary); text-transform: uppercase; font-size: .85rem; margin-right: .4rem; }}
-        .oc-module summary small {{ font-weight: 400; color: #777; margin-left: .4rem; }}
+        .oc-module summary small {{ font-weight: 400; color: #666; margin-left: .4rem; }}
         .oc-module ul {{ list-style: none; margin: 0; padding: 0 1.25rem 1rem; }}
         .oc-module li {{ padding: .45rem 0; border-top: 1px solid #f0f2f5; color: #333; }}
-        .oc-num {{ display: inline-block; min-width: 2.4rem; color: #777; font-variant-numeric: tabular-nums; }}
+        .oc-num {{ display: inline-block; min-width: 2.4rem; color: #666; font-variant-numeric: tabular-nums; }}
         .oc-free {{ margin-left: .5rem; font-size: .8rem; font-weight: 700; color: var(--color-primary); background: var(--color-secondary); padding: .15rem .55rem; border-radius: 999px; white-space: nowrap; }}
         .oc-faq p {{ padding: 0 1.25rem 1rem; margin: 0; color: #444; line-height: 1.6; }}
         .oc-base {{ margin-top: 1.5rem; font-size: .85rem; color: #666; line-height: 1.55; }}
         .oc-final {{ padding: 4rem 0; background: var(--color-primary); color: var(--color-white); text-align: center; }}
         .oc-final h2 {{ font-family: var(--font-primary); text-transform: uppercase; font-size: 1.8rem; margin-bottom: .5rem; }}
         .oc-final p {{ margin-bottom: 1.5rem; opacity: .9; }}
+        .oc-steps {{ list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }}
+        .oc-steps li {{ background: var(--color-white); border: 1px solid #e1e6ec; border-radius: 10px; padding: 1.5rem; }}
+        .oc-step-n {{ display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--color-secondary); color: var(--color-dark); font-family: var(--font-primary); font-weight: 900; font-size: 1.1rem; margin-bottom: .75rem; }}
+        .oc-steps h3 {{ font-family: var(--font-primary); color: var(--color-primary); font-size: 1.05rem; margin: 0 0 .4rem; }}
+        .oc-steps p {{ margin: 0; color: #444; line-height: 1.55; }}
+        .oc-how {{ background: var(--ici-bg-gray, #f2f5f8); }}
+        .oc-bar {{ display: none; }}
         @media (max-width: 900px) {{
             .oc-hero {{ padding-top: 7rem; }}
             .oc-hero-grid, .oc-two, .oc-included {{ grid-template-columns: 1fr; }}
             .oc-hero-grid {{ gap: 2rem; }}
+        }}
+        @media (max-width: 768px) {{
+            .oc-steps {{ grid-template-columns: 1fr; gap: 1rem; }}
+            .oc-bar {{ display: flex; gap: .5rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); background: var(--color-white); box-shadow: 0 -4px 14px rgba(0,0,0,.14); transform: translateY(110%); visibility: hidden; transition: transform .25s, visibility .25s; }}
+            .oc-bar.is-on {{ transform: none; visibility: visible; }}
+            .oc-bar a {{ flex: 1; padding: .8rem .4rem; font-size: .85rem; line-height: 1.2; display: flex; align-items: center; justify-content: center; }}
         }}
     </style>
 

@@ -19,6 +19,30 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
     }
 
+    // WhatsApp flotante y barra fija del curso (mejoras 2026-12-02):
+    // se esconden cuando ya hay botones de contacto o de inscripción a la vista.
+    const waFloat = document.querySelector('.wa-float');
+    const ocBar = document.querySelector('.oc-bar');
+    if ('IntersectionObserver' in window && (waFloat || ocBar)) {
+        const floatHiders = document.querySelectorAll('#ask-advisor, footer, .oc-final');
+        const barHiders = document.querySelectorAll('.oc-hero .oc-cta, .oc-final, footer');
+        const inView = new Set();
+        const any = (list) => [...list].some(el => inView.has(el));
+        const update = () => {
+            if (ocBar) {
+                const on = !any(barHiders);
+                ocBar.classList.toggle('is-on', on);
+                document.body.classList.toggle('oc-bar-on', on);
+            }
+            if (waFloat) waFloat.classList.toggle('is-hidden', any(floatHiders));
+        };
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(en => en.isIntersecting ? inView.add(en.target) : inView.delete(en.target));
+            update();
+        });
+        new Set([...floatHiders, ...barHiders]).forEach(el => io.observe(el));
+    }
+
     // Mobile Menu Toggle
     const mobileBtn = document.querySelector('.mobile-menu-btn');
     const navLinks = document.querySelector('.nav-links');
