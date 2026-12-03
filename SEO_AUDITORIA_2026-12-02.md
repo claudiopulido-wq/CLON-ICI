@@ -160,3 +160,4 @@ PageSpeed (laboratorio) de la portada ya publicada:
 - **Escritorio:** Rendimiento 92.
 - El LCP en móvil es el fondo de `section.hero-issa`. Es una foto de Unsplash que solo se descubre desde el CSS y además queda tapada al 90 % por el amarillo. Arreglo local, **sin publicar**: precarga de esa imagen solo en pantallas ≤ 1024 px. Si después de publicar el LCP sigue alto, propongo quitar esa foto en móvil (casi no se ve); es un cambio de diseño, lo decide Claudio con el agente web.
 - Las cifras de laboratorio varían ±5 puntos entre corridas; la señal que cuenta es la de usuarios reales en GSC, que tarda unas semanas.
+- **Publicado 2026-12-03 (Run 47148309145).** Dos corridas en móvil después de publicar: 69 (FCP 2,6 s, LCP 6,5 s) y 80 (FCP 0,9 s, LCP 5,3 s). El laboratorio es muy ruidoso; la mejora es modesta. El siguiente paso con efecto real sería quitar la foto de fondo en móvil (decisión de diseño de Claudio).
