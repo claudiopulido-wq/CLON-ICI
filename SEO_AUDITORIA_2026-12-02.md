@@ -153,3 +153,10 @@ Script idempotente `tools/seo_2026-12-02.py` (se puede volver a correr) más tre
 4. Su «sí» para **publicar** los arreglos de la sección 6.
 5. ¿Hay **sede física** en Texas donde se atiende gente? (Sé que hay una edición presencial en McAllen en junio de 2027 y que International Certification Institute está en Pharr, TX.) Decide si conviene Google Business Profile.
 6. Decisiones de texto de las secciones 4.1 y 4.2 (con el Director).
+
+## Medición después de publicar (2026-12-03)
+PageSpeed (laboratorio) de la portada ya publicada:
+- **Móvil:** Rendimiento 76 (antes 80), Accesibilidad 100, Prácticas recomendadas 100, **SEO 100 (antes 92)**. FCP 0,9 s · LCP 6,3 s · TBT 30 ms · CLS 0.
+- **Escritorio:** Rendimiento 92.
+- El LCP en móvil es el fondo de `section.hero-issa`. Es una foto de Unsplash que solo se descubre desde el CSS y además queda tapada al 90 % por el amarillo. Arreglo local, **sin publicar**: precarga de esa imagen solo en pantallas ≤ 1024 px. Si después de publicar el LCP sigue alto, propongo quitar esa foto en móvil (casi no se ve); es un cambio de diseño, lo decide Claudio con el agente web.
+- Las cifras de laboratorio varían ±5 puntos entre corridas; la señal que cuenta es la de usuarios reales en GSC, que tarda unas semanas.
