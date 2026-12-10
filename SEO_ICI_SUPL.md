@@ -60,7 +60,7 @@ Cuando la página exista y esté publicada, agrego su URL a `sitemap.xml` y la p
 
 ## 5. GA4
 - `js/analytics.js` ya manda `course_id` en los clics al portal (`free_lesson_click`, `course_click`, `enroll_click`). Así se separa `supplements-for-exercise-and-sport` de `train-with-a-plan`.
-- En GA4 hay que crear la dimensión personalizada de evento `course_id`. La creo yo.
+- HECHO 2026-12-10: dimensión personalizada de evento «Curso» (`course_id`) creada en GA4 e indexación de la página pedida en GSC. Página en vivo (deploy 48614657714).
 - El agente web debe subir `?v=` de `js/analytics.js` en todas las páginas para que el navegador no use la versión vieja.
 - La lección gratis (`&lesson=25`) cuenta como `free_lesson_click` con `course_id` del curso nuevo.
 
