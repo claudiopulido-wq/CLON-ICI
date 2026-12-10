@@ -27,6 +27,9 @@ CFG = {
         'title': 'Supplements for Exercise and Sport – Online Course | ICI',
         'desc': ("Online course on dietary supplements for active people: what the rules allow, what the "
                  "evidence says, safe buying and running an advising session. Educational only."),
+        # Lecciones que no se muestran en el sitio. 1.3 menciona México: oculta hasta que Claudio
+        # decida si se menciona (2026-12-10). El conteo del módulo sigue siendo el real.
+        'hide_lessons': ['1.3'],
         'notice': 'This course is educational. It does not replace advice from a physician or a registered dietitian.',
         'ld': {
             'description': ("An online video course on dietary supplements for active people: what the rules allow, "
@@ -118,6 +121,8 @@ modules = []
 for m in c['temario']:
     rows = []
     for l in m['lecciones']:
+        if l['numero'] in cfg.get('hide_lessons', []):
+            continue
         tag = f' <a class="oc-free" href="{PORTAL}?course={c["slug"]}&amp;lesson={l["id"]}">Free preview</a>' if l['gratis'] else ''
         rows.append(f'                        <li><span class="oc-num">{e(l["numero"])}</span> {e(l["titulo"])}{tag}</li>')
     modules.append(f"""                <details class="oc-module"{' open' if m['numero'] == 0 else ''}>
