@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Outfit:wght@300;400;500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Outfit:wght@300;400;500;700&display=swap"></noscript>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="css/style.css?v=20261204">
+    <link rel="stylesheet" href="css/style.css?v=20261210">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="ICI">
     <meta property="og:title" content="ICI – Online Strength &amp; Conditioning Course and In-Person Training">
@@ -142,12 +142,12 @@
                         <li><a href="mailto:ici@certifyyourfuture.org">Email</a></li>
                     </ul>
                 </li>
-                <li class="nav-actions-mobile"><a href="https://learn.certifyyourfuture.org/portal?course=train-with-a-plan" class="btn-login">Online Course</a></li>
+                <li class="nav-actions-mobile"><a href="https://learn.certifyyourfuture.org/portal" class="btn-login">Online Courses</a></li>
             </ul>
             
             <div class="nav-actions">
                 <a href="https://wa.me/19567393519" class="icon-link" aria-label="WhatsApp" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="https://learn.certifyyourfuture.org/portal?course=train-with-a-plan" class="btn-login">Online Course</a>
+                <a href="https://learn.certifyyourfuture.org/portal" class="btn-login">Online Courses</a>
             </div>
         </div>
     </header>
@@ -158,10 +158,10 @@
         <div class="hero-content container">
             <div class="hero-text-box">
                 <h1><span style="color: var(--color-primary);">STEP INTO COACHING</span></h1>
-                <p style="color: var(--color-dark); font-weight: 500;">Start today with our Online Course, or ask us about our in-person training programs.<br><br>Already an experienced coach? Our distance-based Competency Assessments Certifications allow you to validate your knowledge and skills through formal evaluations and documentation.</p>
+                <p style="color: var(--color-dark); font-weight: 500;">Start today with one of our online courses, or ask us about our in-person training programs.<br><br>Already an experienced coach? Our distance-based Competency Assessments Certifications allow you to validate your knowledge and skills through formal evaluations and documentation.</p>
                 
                 <div class="hero-buttons">
-                    <a href="https://learn.certifyyourfuture.org/portal?course=train-with-a-plan" class="btn-hero-online">Online Course</a>
+                    <a href="#online-courses" class="btn-hero-online">Online Courses</a>
                     <a href="in-person-certifications.html" class="btn-hero-primary">In-Person Certifications</a>
                     <a href="competency-assessments.html" class="btn-hero-secondary">Competency Assessments</a>
                 </div>
@@ -180,27 +180,54 @@
         </ul>
     </section>
 
-    <!-- Curso en línea: texto del JSON público del portal (ICI-INT1) -->
-    <section class="home-oc">
-        <div class="container home-oc-grid">
-            <a href="https://learn.certifyyourfuture.org/portal?course=train-with-a-plan&amp;lesson=1" class="home-oc-poster" aria-label="Watch a free lesson">
-                <img src="assets/online-course-poster.webp" alt="Lesson 0.1 of Train With a Plan" width="1280" height="720" loading="lazy">
-                <span class="home-oc-play"><i class="fa-solid fa-play"></i></span>
-            </a>
-            <div>
-                <p class="home-oc-kicker">Online course · Intermediate</p>
-                <h2>Train With a Plan: Intermediate Strength &amp; Conditioning</h2>
-                <ul class="home-oc-list">
-                    <li>Measure your effort with RPE and reps in reserve (RIR).</li>
-                    <li>Progress week by week and move well under load.</li>
-                    <li>Recover better and build your own 4–6 week block.</li>
-                </ul>
-                <p class="home-oc-meta">24 video lessons · Self-paced, on any device · Certificate of Completion</p>
-                <div class="home-oc-cta">
-                    <a href="https://learn.certifyyourfuture.org/portal?course=train-with-a-plan&amp;lesson=1" class="btn-hero-online">Watch a free lesson</a>
-                    <a href="online-course.html" class="home-oc-more">Course details →</a>
-                </div>
+    <!-- Cursos en línea: texto del JSON público del portal (ICI-INT1 e ICI-SUPL) -->
+    <section class="home-oc" id="online-courses">
+        <div class="container">
+            <h2 class="home-oc-title">Online courses</h2>
+            <p class="home-oc-sub">Self-paced video courses. Watch the first lesson free, no account needed.</p>
+            <div class="home-oc-cards">
+                <article class="home-oc-card">
+                    <a href="https://learn.certifyyourfuture.org/portal?course=train-with-a-plan&amp;lesson=1" class="home-oc-poster" aria-label="Watch a free lesson of Train With a Plan">
+                        <img src="assets/online-course-poster.webp" alt="Lesson 0.1 of Train With a Plan" width="1280" height="720" loading="lazy">
+                        <span class="home-oc-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+                    </a>
+                    <div class="home-oc-body">
+                        <p class="home-oc-kicker">Online course · Intermediate</p>
+                        <h3>Train With a Plan: Intermediate Strength &amp; Conditioning</h3>
+                        <ul class="home-oc-list">
+                            <li>Measure your effort with RPE and reps in reserve (RIR).</li>
+                            <li>Progress week by week and move well under load.</li>
+                            <li>Recover better and build your own 4–6 week block.</li>
+                        </ul>
+                        <p class="home-oc-meta">24 video lessons · Self-paced, on any device · Certificate of Completion</p>
+                        <div class="home-oc-cta">
+                            <a href="https://learn.certifyyourfuture.org/portal?course=train-with-a-plan&amp;lesson=1" class="btn-hero-online">Watch a free lesson</a>
+                            <a href="online-course.html" class="home-oc-more">Course details<span class="sr-only"> for Train With a Plan</span> →</a>
+                        </div>
+                    </div>
+                </article>
+                <article class="home-oc-card">
+                    <a href="https://learn.certifyyourfuture.org/portal?course=supplements-for-exercise-and-sport&amp;lesson=25" class="home-oc-poster" aria-label="Watch a free lesson of the supplements course">
+                        <img src="assets/supplements-course-poster.webp" alt="A coach reading a supplement label in a store" width="1280" height="720" loading="lazy">
+                        <span class="home-oc-play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+                    </a>
+                    <div class="home-oc-body">
+                        <p class="home-oc-kicker">Online course · Basic to Professional</p>
+                        <h3>Supplements for Exercise and Sport: Basic to Professional</h3>
+                        <ul class="home-oc-list">
+                            <li>What a supplement is and isn't, and the limits of your role.</li>
+                            <li>Read labels, spot red flags and buy safely.</li>
+                            <li>Read the evidence on protein, creatine, caffeine and other common supplements.</li>
+                        </ul>
+                        <p class="home-oc-meta">64 video lessons · Self-paced, on any device · 3 levels</p>
+                        <div class="home-oc-cta">
+                            <a href="https://learn.certifyyourfuture.org/portal?course=supplements-for-exercise-and-sport&amp;lesson=25" class="btn-hero-online">Watch a free lesson</a>
+                            <a href="supplements-course.html" class="home-oc-more">Course details<span class="sr-only"> for the supplements course</span> →</a>
+                        </div>
+                    </div>
+                </article>
             </div>
+            <p class="home-oc-note">Educational content. The supplements course does not replace a physician or a registered dietitian.</p>
         </div>
     </section>
 
@@ -564,7 +591,8 @@
                     <div class="link-group">
                         <h4>PROGRAMS</h4>
                         <ul>
-                            <li><a href="online-course.html">Online Course</a></li>
+                            <li><a href="online-course.html">Train With a Plan (online)</a></li>
+                            <li><a href="supplements-course.html">Supplements Course (online)</a></li>
                             <li><a href="sculpt-and-burn.html">Sculpt & Burn Coach</a></li>
                             <li><a href="barre.html">Barre Coach</a></li>
                             <li><a href="instructor-de-pilates.html">Mat Pilates Coach</a></li>

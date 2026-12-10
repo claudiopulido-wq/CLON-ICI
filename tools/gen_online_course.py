@@ -1,9 +1,44 @@
-"""Genera online-course.html a partir del JSON público del curso y de la plantilla de our-story.html."""
+"""Genera la página de un curso en línea a partir del JSON público del portal y de la plantilla de our-story.html.
+
+Uso:  python tools/gen_online_course.py <repo> <cursos.json> [slug]
+      slug: train-with-a-plan (por omisión, online-course.html)
+            supplements-for-exercise-and-sport (supplements-course.html)
+El texto del curso sale del JSON; lo propio de cada página (title, descripción, imágenes,
+chips y el paso 3 de «How it works») está en CFG. No se publica el precio (pendiente de Claudio)."""
 import json, sys, html, re
 from pathlib import Path
 
+CFG = {
+    'train-with-a-plan': {
+        'file': 'online-course.html',
+        'title': 'Train With a Plan: Online Strength & Conditioning Course | ICI',
+        'desc': ("An intermediate online video course: measure your effort, progress week by week, "
+                 "move well under load and recover. Watch the first lesson free."),
+        'og': 'og-online-course.jpg',
+        'poster': 'online-course-poster.webp',
+        'alt': 'Lesson 0.1 of Train With a Plan',
+        'chips': ['{n} video lessons', 'Self-paced, on any device', 'Certificate of Completion'],
+        'step3': ('Pass the final assessment',
+                  'Score 80% or more (you can retake it as many times as you need) and get your Certificate of Completion.'),
+    },
+    'supplements-for-exercise-and-sport': {
+        'file': 'supplements-course.html',
+        'title': 'Supplements for Exercise and Sport: Online Course | ICI',
+        'desc': ("An online video course in three levels on advising active people about supplements "
+                 "responsibly: the rules, the evidence and safety. Watch the first lesson free."),
+        'og': 'og-supplements-course.jpg',
+        'poster': 'supplements-course-poster.webp',
+        'alt': 'A coach reading a supplement label in a store',
+        'chips': ['{n} video lessons', 'Self-paced, on any device', '3 levels: Basic to Professional'],
+        'step3': ('Practice with a coach (optional)',
+                  'Request an in-person class from your portal. Our team contacts you to agree on a day, time and place.'),
+    },
+}
+
 repo = Path(sys.argv[1]); data = Path(sys.argv[2])
-c = json.loads(data.read_text(encoding='utf-8'))['cursos'][0]
+SLUG = sys.argv[3] if len(sys.argv) > 3 else 'train-with-a-plan'
+c = next(x for x in json.loads(data.read_text(encoding='utf-8'))['cursos'] if x['slug'] == SLUG)
+cfg = CFG[SLUG]
 tpl = (repo / 'our-story.html').read_text(encoding='utf-8')
 e = lambda s: html.escape(s, quote=True)
 
@@ -11,11 +46,11 @@ PORTAL = 'https://learn.certifyyourfuture.org/portal'
 COURSE = f"{PORTAL}?course={c['slug']}"
 FREE = f"{COURSE}&lesson={c['muestra_ids'][0]}"
 ENROLL = f"{PORTAL}?enroll={c['slug']}"
-URL = 'https://certifyyourfuture.org/online-course.html'
+URL = f"https://certifyyourfuture.org/{cfg['file']}"
 
-title = 'Train With a Plan: Online Strength & Conditioning Course | ICI'
-desc = ("An intermediate online video course: measure your effort, progress week by week, "
-        "move well under load and recover. Watch the first lesson free.")
+title = cfg['title']
+desc = cfg['desc']
+OG = f"https://certifyyourfuture.org/assets/{cfg['og']}"
 
 head_end = tpl.index('</head>')
 header_start = tpl.index('<body')
@@ -41,7 +76,7 @@ ld = {
     "url": URL,
     "inLanguage": "en",
     "educationalLevel": c['nivel'],
-    "image": "https://certifyyourfuture.org/assets/og-online-course.jpg",
+    "image": OG,
     "provider": {"@type": "Organization", "name": "ICI", "url": "https://certifyyourfuture.org/"},
     "teaches": c['aprenderas'],
     "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": f"PT{c['minutos']}M"},
@@ -51,7 +86,7 @@ head += f"""    <meta property="og:type" content="website">
     <meta property="og:title" content="{e(c['titulo'])}">
     <meta property="og:description" content="{e(desc)}">
     <meta property="og:url" content="{URL}">
-    <meta property="og:image" content="https://certifyyourfuture.org/assets/og-online-course.jpg">
+    <meta property="og:image" content="{OG}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -90,9 +125,7 @@ body = f"""
                 <h1>{e(c['titulo'])}</h1>
                 <p class="oc-lead">{e(c['objetivo'])}</p>
                 <ul class="oc-chips">
-                    <li>{c['total_lecciones']} video lessons</li>
-                    <li>Self-paced, on any device</li>
-                    <li>Certificate of Completion</li>
+{chr(10).join(f'                    <li>{e(x.format(n=c["total_lecciones"]))}</li>' for x in cfg['chips'])}
                 </ul>
                 <div class="oc-cta">
                     <a href="{free_href}" class="btn-hero-online">Watch a free lesson</a>
@@ -100,7 +133,7 @@ body = f"""
                 </div>
             </div>
             <a href="{free_href}" class="oc-poster" aria-label="Watch a free lesson">
-                <img src="assets/online-course-poster.webp" alt="Lesson 0.1 of Train With a Plan" width="1280" height="720">
+                <img src="assets/{cfg['poster']}" alt="{e(cfg['alt'])}" width="1280" height="720">
                 <span class="oc-play"><i class="fa-solid fa-play"></i></span>
             </a>
         </div>
@@ -112,7 +145,7 @@ body = f"""
             <ol class="oc-steps">
                 <li><span class="oc-step-n" aria-hidden="true">1</span><h3>Watch the first lesson free</h3><p>No account needed. See if the course is right for you.</p></li>
                 <li><span class="oc-step-n" aria-hidden="true">2</span><h3>Enroll and learn at your pace</h3><p>Sign in with Google and watch the {c['total_lecciones']} video lessons on your phone, tablet or computer.</p></li>
-                <li><span class="oc-step-n" aria-hidden="true">3</span><h3>Pass the final assessment</h3><p>Score 80% or more (you can retake it as many times as you need) and get your Certificate of Completion.</p></li>
+                <li><span class="oc-step-n" aria-hidden="true">3</span><h3>{e(cfg['step3'][0])}</h3><p>{e(cfg['step3'][1])}</p></li>
             </ol>
         </div>
     </section>
@@ -235,5 +268,5 @@ body = f"""
 """
 
 out = head + '</head>\n' + tpl[head_end + len('</head>\n'):header_end] + '\n<main id="main">\n' + body + '</main>\n' + tpl[footer_start - 4:]
-(repo / 'online-course.html').write_text(out, encoding='utf-8', newline='\n')
+(repo / cfg['file']).write_text(out, encoding='utf-8', newline='\n')
 print('ok', len(out))

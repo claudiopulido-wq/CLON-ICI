@@ -1996,3 +1996,17 @@ button.mobile-menu-btn:focus-visible, .nav-links a:focus-visible, .btn-login:foc
   .benefit-list { grid-template-columns: 1fr; gap: .9rem; }
 }
 .footer-address { display: inline; font-style: normal; }
+
+/* Portada con los 2 cursos en línea (ICI-SUPL, 2026-12-10) */
+.home-oc .home-oc-title { font-family: var(--font-primary); color: var(--color-primary); font-size: clamp(1.6rem, 3vw, 2.2rem); text-transform: uppercase; text-align: center; margin-bottom: .5rem; }
+.home-oc-sub { text-align: center; color: #444; margin: 0 auto 2.5rem; max-width: 640px; }
+.home-oc-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.home-oc-card { display: flex; flex-direction: column; background: var(--color-white); border: 1px solid #e1e6ec; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+.home-oc-card .home-oc-poster { border-radius: 0; box-shadow: none; }
+.home-oc-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem; }
+.home-oc-card h3 { font-family: var(--font-primary); color: var(--color-primary); font-size: 1.3rem; line-height: 1.25; margin-bottom: .75rem; }
+.home-oc-card .home-oc-cta { margin-top: auto; }
+.home-oc-note { text-align: center; color: #555; font-size: .85rem; margin-top: 1.5rem; }
+@media (max-width: 900px) {
+  .home-oc-cards { grid-template-columns: 1fr; gap: 1.5rem; }
+}
