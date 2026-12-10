@@ -23,9 +23,25 @@ CFG = {
     },
     'supplements-for-exercise-and-sport': {
         'file': 'supplements-course.html',
-        'title': 'Supplements for Exercise and Sport: Online Course | ICI',
-        'desc': ("An online video course in three levels on advising active people about supplements "
-                 "responsibly: the rules, the evidence and safety. Watch the first lesson free."),
+        # title, descripción, aviso y JSON-LD: SEO_ICI_SUPL.md (agente SEO, 2026-12-10)
+        'title': 'Supplements for Exercise and Sport – Online Course | ICI',
+        'desc': ("Online course on dietary supplements for active people: what the rules allow, what the "
+                 "evidence says, safe buying and running an advising session. Educational only."),
+        'notice': 'This course is educational. It does not replace advice from a physician or a registered dietitian.',
+        'ld': {
+            'description': ("An online video course on dietary supplements for active people: what the rules allow, "
+                            "what the evidence says, how to keep people safe and how to run a full advising session. "
+                            "Educational only; it does not replace a physician or a registered dietitian."),
+            'educationalLevel': 'Beginner to advanced',
+            'teaches': [
+                "What a dietary supplement is, and the limits of your role.",
+                "Exercise physiology, food-first nutrition and training principles.",
+                "How to read labels and buy safely, including third-party testing.",
+                "How to read the evidence: protein, supplements with strong evidence and micronutrients.",
+                "Contraindications, misuse, doping rules for tested athletes and special populations.",
+                "How to run an advising session: intake interview, body measurements, client profile, plan, consent, follow-up and ethics.",
+            ],
+        },
         'og': 'og-supplements-course.jpg',
         'poster': 'supplements-course-poster.webp',
         'alt': 'A coach reading a supplement label in a store',
@@ -77,10 +93,11 @@ ld = {
     "inLanguage": "en",
     "educationalLevel": c['nivel'],
     "image": OG,
-    "provider": {"@type": "Organization", "name": "ICI", "url": "https://certifyyourfuture.org/"},
+    "provider": {"@id": "https://certifyyourfuture.org/#organization"},
     "teaches": c['aprenderas'],
     "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": f"PT{c['minutos']}M"},
 }
+ld.update(cfg.get('ld', {}))
 head += f"""    <meta property="og:type" content="website">
     <meta property="og:site_name" content="ICI">
     <meta property="og:title" content="{e(c['titulo'])}">
@@ -124,7 +141,7 @@ body = f"""
                 <p class="oc-kicker">Online course · {e(c['nivel'])}</p>
                 <h1>{e(c['titulo'])}</h1>
                 <p class="oc-lead">{e(c['objetivo'])}</p>
-                <ul class="oc-chips">
+{f'                <p class="oc-notice">{e(cfg["notice"])}</p>' + chr(10) if cfg.get('notice') else ''}                <ul class="oc-chips">
 {chr(10).join(f'                    <li>{e(x.format(n=c["total_lecciones"]))}</li>' for x in cfg['chips'])}
                 </ul>
                 <div class="oc-cta">
@@ -215,6 +232,7 @@ body = f"""
         .oc-hero-grid {{ display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }}
         .oc-kicker {{ font-family: var(--font-primary); font-weight: 800; text-transform: uppercase; color: var(--color-tertiary, #d10000); letter-spacing: .05em; font-size: .85rem; margin-bottom: .75rem; }}
         .oc-hero h1 {{ font-family: var(--font-primary); color: var(--color-primary); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; margin-bottom: 1rem; }}
+        .oc-notice {{ font-size: .9rem; color: #444; background: #fff8d6; border-left: 4px solid var(--color-secondary); padding: .6rem .8rem; margin: -.25rem 0 1.25rem; line-height: 1.5; }}
         .oc-lead {{ font-size: 1.1rem; line-height: 1.6; color: #444; margin-bottom: 1.25rem; }}
         .oc-chips {{ list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0 0 1.75rem; }}
         .oc-chips li {{ background: var(--color-bg-light-blue, #e8eff6); color: var(--color-primary); font-weight: 600; font-size: .9rem; padding: .4rem .8rem; border-radius: 999px; }}
