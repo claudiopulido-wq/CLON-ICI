@@ -72,6 +72,9 @@ Artículos útiles en inglés, cada uno con enlace a la lección gratis:
 
 Cada uno lo revisa el experto antes de publicarse. Sin promesas de resultado ni dosis personalizadas.
 
+## 6b. Borradores escritos (2026-12-10)
+Los 3 artículos están en `articulos-borrador/` (markdown, con title, description y slug sugeridos en el encabezado). Falta: revisión del experto, «sí» de Claudio y maquetación del agente web.
+
 ## 7. Publicación en Google Business Profile (borrador, NO publicada)
 Requisitos: que el perfil esté verificado (falta el video de Claudio) y el «sí» de Claudio en el chat del agente SEO.
 > **New online course: Supplements for Exercise and Sport.** Learn what a dietary supplement is, what the evidence says, how to read labels and buy safely, and how to run a responsible advising session. 64 short video lessons, from basic to professional. Educational only; it does not replace a physician or a registered dietitian. Try the first lesson free.
