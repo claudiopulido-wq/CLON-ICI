@@ -36,6 +36,9 @@
     var h = a.getAttribute('href') || '';
     var p = { link_url: a.href, link_text: (a.textContent || '').trim().slice(0, 80), page: location.pathname };
     if (h.indexOf('learn.certifyyourfuture.org') !== -1) {
+      // course_id = slug del curso (train-with-a-plan, supplements-for-exercise-and-sport…), para separar cursos en GA4
+      var c = /[?&](?:course|enroll)=([^&#]+)/.exec(h);
+      if (c) p.course_id = decodeURIComponent(c[1]);
       if (h.indexOf('lesson=') !== -1) window.iciTrack('free_lesson_click', p);
       else if (h.indexOf('enroll=') !== -1) window.iciTrack('enroll_click', p);
       else if (h.indexOf('course=') !== -1) window.iciTrack('course_click', p);

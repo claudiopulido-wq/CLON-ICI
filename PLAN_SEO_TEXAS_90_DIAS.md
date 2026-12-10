@@ -56,3 +56,6 @@ ICI vende dos cosas distintas y Google necesita una página fuerte para cada una
 4. «Sí» para publicar los arreglos técnicos.
 
 **Aprobación de Claudio:** ☑ **Aprobado tal cual (2026-12-02).**
+
+## Agregado 2026-12-10: curso de suplementación (ICI-SUPL)
+Tercer pilar, de alcance nacional como el curso en línea: «supplements course online» y similares, sin «certification». Detalle (palabras clave, JSON-LD, GA4 por curso, artículos y publicación en GBP) en `SEO_ICI_SUPL.md`. La página la hace el agente web; publicar y publicar en GBP necesitan el «sí» de Claudio.
