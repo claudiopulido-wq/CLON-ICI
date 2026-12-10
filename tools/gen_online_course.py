@@ -30,6 +30,11 @@ CFG = {
         # Lecciones que no se muestran en el sitio. 1.3 menciona México: oculta hasta que Claudio
         # decida si se menciona (2026-12-10). El conteo del módulo sigue siendo el real.
         'hide_lessons': ['1.3'],
+        'articles': [  # /articles/, generados con tools/gen_articles.py
+            ('how-to-read-a-supplement-label', 'How to Read a Supplement Label (and What "Third-Party Tested" Means)'),
+            ('supplements-personal-trainer-scope-of-practice', 'Can Personal Trainers Talk About Supplements? Understanding Your Scope of Practice'),
+            ('creatine-and-caffeine-evidence', 'Creatine and Caffeine: What the Evidence Actually Says'),
+        ],
         'notice': 'This course is educational. It does not replace advice from a physician or a registered dietitian.',
         'ld': {
             'description': ("An online video course on dietary supplements for active people: what the rules allow, "
@@ -138,6 +143,20 @@ faq = '\n'.join(f"""                <details class="oc-faq">
                 </details>""" for f in c['faq'])
 
 free_href = FREE.replace('&', '&amp;')
+articles = ''
+if cfg.get('articles'):
+    rows = '\n'.join(f'                <li><a href="articles/{sl}.html">{e(t)}</a></li>' for sl, t in cfg['articles'])
+    articles = f"""    <section class="oc-section">
+        <div class="container" style="max-width: 860px;">
+            <h2 class="story-h2">Free articles</h2>
+            <ul class="oc-articles">
+{rows}
+            </ul>
+            <p><a href="articles/" class="oc-all">All articles →</a></p>
+        </div>
+    </section>
+
+"""
 body = f"""
     <!-- Página del curso en línea. Texto tomado del JSON público del portal ({c['clave']}); se regenera si cambia. -->
     <section class="oc-hero">
@@ -206,7 +225,7 @@ body = f"""
         </div>
     </section>
 
-    <section class="oc-section oc-alt">
+{articles}    <section class="oc-section oc-alt">
         <div class="container" style="max-width: 860px;">
             <h2 class="story-h2">Frequently asked questions</h2>
 {faq}
@@ -264,6 +283,9 @@ body = f"""
         .oc-num {{ display: inline-block; min-width: 2.4rem; color: #666; font-variant-numeric: tabular-nums; }}
         .oc-free {{ margin-left: .5rem; font-size: .8rem; font-weight: 700; color: var(--color-primary); background: var(--color-secondary); padding: .15rem .55rem; border-radius: 999px; white-space: nowrap; }}
         .oc-faq p {{ padding: 0 1.25rem 1rem; margin: 0; color: #444; line-height: 1.6; }}
+        .oc-articles {{ list-style: none; padding: 0; margin: 0 0 1rem; }}
+        .oc-articles li {{ padding: .55rem 0; border-bottom: 1px solid #e1e6ec; }}
+        .oc-articles a, .oc-all {{ color: var(--color-primary); font-weight: 700; text-decoration: underline; }}
         .oc-base {{ margin-top: 1.5rem; font-size: .85rem; color: #666; line-height: 1.55; }}
         .oc-final {{ padding: 4rem 0; background: var(--color-primary); color: var(--color-white); text-align: center; }}
         .oc-final h2 {{ font-family: var(--font-primary); text-transform: uppercase; font-size: 1.8rem; margin-bottom: .5rem; }}
