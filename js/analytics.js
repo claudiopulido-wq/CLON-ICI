@@ -7,6 +7,7 @@
  *   free_lesson_click  clic a una lección gratis del portal (&lesson=)
  *   enroll_click       clic a inscribirse (?enroll=)
  *   course_click       clic a la página del curso en el portal (?course= sin lesson)
+ *   catalog_click      clic al catálogo del portal (/portal sin ?course=), botón «Online Courses»
  *   whatsapp_click     clic a wa.me
  *   email_click        clic a mailto:
  *   quiz_submit        el quiz «Ask an Advisor» se envió (lo dispara js/quiz.js con window.iciTrack)
@@ -42,6 +43,7 @@
       if (h.indexOf('lesson=') !== -1) window.iciTrack('free_lesson_click', p);
       else if (h.indexOf('enroll=') !== -1) window.iciTrack('enroll_click', p);
       else if (h.indexOf('course=') !== -1) window.iciTrack('course_click', p);
+      else if (/\/portal\/?(?:[?#]|$)/.test(h)) window.iciTrack('catalog_click', p); // «Online Courses» del encabezado
     } else if (h.indexOf('wa.me/') !== -1) {
       window.iciTrack('whatsapp_click', p);
     } else if (h.indexOf('mailto:') === 0) {
