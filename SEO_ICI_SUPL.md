@@ -74,6 +74,7 @@ Cada uno lo revisa el experto antes de publicarse. Sin promesas de resultado ni 
 
 ## 6b. Borradores escritos (2026-12-10)
 Los 3 artículos están en `articulos-borrador/` (markdown, con title, description y slug sugeridos en el encabezado). Falta: revisión del experto, «sí» de Claudio y maquetación del agente web.
+**PUBLICADOS 2026-12-10** (deploy 48620199659, revisión del experto confirmada por Claudio): /articles/ y los 3 artículos, en el sitemap; indexación pedida en GSC para las 4 URL.
 
 ## 7. Publicación en Google Business Profile (borrador, NO publicada)
 Requisitos: que el perfil esté verificado (falta el video de Claudio) y el «sí» de Claudio en el chat del agente SEO.
