@@ -43,6 +43,25 @@ document.addEventListener('DOMContentLoaded', () => {
         new Set([...floatHiders, ...barHiders]).forEach(el => io.observe(el));
     }
 
+    // Loops de video (video.lazy-loop): cargan y se reproducen solo cuando se ven en pantalla.
+    // Sin movimiento si la persona pidió reducirlo, y sin descarga si activó el ahorro de datos.
+    const loops = document.querySelectorAll('video.lazy-loop[data-src]');
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (loops.length && 'IntersectionObserver' in window && !reduce && !saveData) {
+        const lo = new IntersectionObserver((entries) => {
+            entries.forEach(({ target: v, isIntersecting }) => {
+                if (isIntersecting) {
+                    if (!v.src) v.src = v.dataset.src;
+                    const p = v.play(); if (p && p.catch) p.catch(() => {});
+                } else if (v.src) {
+                    v.pause();
+                }
+            });
+        }, { rootMargin: '200px 0px' });
+        loops.forEach(v => lo.observe(v));
+    }
+
     // Mobile Menu Toggle
     const mobileBtn = document.querySelector('.mobile-menu-btn');
     const navLinks = document.querySelector('.nav-links');
