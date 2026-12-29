@@ -2050,7 +2050,7 @@ button.mobile-menu-btn:focus-visible, .nav-links a:focus-visible, .btn-login:foc
 .barre-narrow { max-width: 860px; }
 .barre-narrow p { line-height: 1.7; color: #333; margin-bottom: 1rem; }
 .barre-h2 { font-family: var(--font-primary); color: var(--color-primary); font-size: 1.5rem; text-transform: uppercase; margin: 0 0 1rem; }
-.barre-topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 1.5rem; }
+.barre-topics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
 .barre-topic video { display: block; width: 100%; aspect-ratio: 9 / 16; max-height: 420px; object-fit: cover; border-radius: 10px; background: #ddd; }
 .barre-topic h3 { font-family: var(--font-primary); color: var(--color-primary); font-size: 1.1rem; margin: 1rem 0 .4rem; }
 .barre-topic p { color: #444; line-height: 1.6; margin: 0; }
