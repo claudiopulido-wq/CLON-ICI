@@ -2068,3 +2068,4 @@ button.mobile-menu-btn:focus-visible, .nav-links a:focus-visible, .btn-login:foc
   .barre-topic { display: grid; grid-template-columns: 140px 1fr; gap: 1rem; align-items: center; }
   .barre-topic h3 { margin-top: 0; }
 }
+.barre-inline { color: var(--color-primary); text-decoration: underline; }
